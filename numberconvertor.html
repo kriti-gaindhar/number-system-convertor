@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Number Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4 md:p-8">
+    <div class="max-w-2xl w-full bg-white p-8 rounded-3xl shadow-2xl shadow-indigo-100 border border-slate-100">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Number System Converter</h1>
+            <p class="text-slate-500 mt-2">Professional-grade real-time base conversion.</p>
+        </header>
+
+        <div class="grid grid-cols-1 gap-6">
+            <div class="space-y-6">
+                <!-- Decimal -->
+                <div class="group">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Decimal (Base 10)</label>
+                    <div class="relative">
+                        <input type="text" id="decimal" placeholder="e.g. 1024" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 outline-none transition-all duration-300 font-mono text-lg">
+                    </div>
+                </div>
+                
+                <!-- Binary -->
+                <div class="group">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Binary (Base 2)</label>
+                    <div class="relative">
+                        <input type="text" id="binary" placeholder="e.g. 10000000000" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 outline-none transition-all duration-300 font-mono text-lg">
+                    </div>
+                </div>
+
+                <!-- Octal -->
+                <div class="group">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Octal (Base 8)</label>
+                    <div class="relative">
+                        <input type="text" id="octal" placeholder="e.g. 2000" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 outline-none transition-all duration-300 font-mono text-lg">
+                    </div>
+                </div>
+
+                <!-- Hex -->
+                <div class="group">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Hexadecimal (Base 16)</label>
+                    <div class="relative">
+                        <input type="text" id="hex" placeholder="e.g. 400" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 outline-none transition-all duration-300 font-mono text-lg uppercase">
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="clearInputs()" class="w-full py-4 bg-slate-900 hover:bg-indigo-600 text-white rounded-2xl font-bold transition-all duration-300 transform hover:scale-[1.01] active:scale-95 mt-4">
+                Clear All Values
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const inputs = {
+            dec: document.getElementById('decimal'),
+            bin: document.getElementById('binary'),
+            oct: document.getElementById('octal'),
+            hex: document.getElementById('hex')
+        };
+
+        function convert(value, fromBase) {
+            try {
+                const decimal = parseInt(value, fromBase);
+                if (isNaN(decimal)) return { bin: '', dec: '', oct: '', hex: '' };
+                return {
+                    bin: decimal.toString(2),
+                    dec: decimal.toString(10),
+                    oct: decimal.toString(8),
+                    hex: decimal.toString(16).toUpperCase()
+                };
+            } catch (e) {
+                return { bin: '', dec: '', oct: '', hex: '' };
+            }
+        }
+
+        function updateInputs(val, base) {
+            const results = convert(val, base);
+            if (base !== 10) inputs.dec.value = results.dec;
+            if (base !== 2) inputs.bin.value = results.bin;
+            if (base !== 8) inputs.oct.value = results.oct;
+            if (base !== 16) inputs.hex.value = results.hex;
+        }
+
+        inputs.dec.addEventListener('input', (e) => updateInputs(e.target.value, 10));
+        inputs.bin.addEventListener('input', (e) => updateInputs(e.target.value, 2));
+        inputs.oct.addEventListener('input', (e) => updateInputs(e.target.value, 8));
+        inputs.hex.addEventListener('input', (e) => updateInputs(e.target.value, 16));
+
+        function clearInputs() {
+            Object.values(inputs).forEach(el => el.value = '');
+        }
+    </script>
+</body>
+</html>
